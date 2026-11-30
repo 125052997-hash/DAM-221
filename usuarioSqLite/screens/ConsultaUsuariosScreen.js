@@ -1,50 +1,63 @@
-import React from 'react';
-import {SafeAreaView,View,Text,FlatList,StyleSheet, Pressable,
-} from 'react-native';
-import {router, Router} from 'expo-router';
-
+import React, { useState, useCallback } from "react";
+import {
+  SafeAreaView,
+  View,
+  Text,
+  FlatList,
+  StyleSheet,
+  Pressable,
+} from "react-native";
+import { router, useFocusEffect } from "expo-router";
+import { listarUsuariosService } from "../services/usuariosService";
 
 export default function ConsultaUsuariosScreen() {
+  const [usuarios, setUsuarios] = useState([]);
 
-  const usuarios = [
-    { id: '1', nombre: 'Isay Guerra', edad: 22 },
-    { id: '2', nombre: 'Ana López', edad: 19 },
-  ];
+  const cargarUsuarios = async () => {
+    try {
+      const filas = await listarUsuariosService();
+      setUsuarios(filas);
+    } catch (error) {
+      console.error("Error al consultar usuarios:", error);
+    }
+  };
+
+  useFocusEffect(
+    useCallback(() => {
+      cargarUsuarios();
+    }, [])
+  );
 
   const renderTarjeta = ({ item }) => (
-
-    <Pressable onPress={() => router.push({pathname:'/detalle', 
-      params:{id:item.id, nombre: item.nombre, edad: item.edad}
-
-    })}
+    <Pressable
+      onPress={() =>
+        router.push({
+          pathname: "/detalle",
+          params: { id: String(item.id), nombre: item.nombre, edad: String(item.edad) },
+        })
+      }
     >
-    <View style={styles.card}>
-      <Text style={styles.nombre}>{item.nombre}</Text>
-      <View style={styles.linea}></View>
-      <Text style={styles.info}>Edad: {item.edad} años</Text>
-    </View>
+      <View style={styles.card}>
+        <Text style={styles.nombre}>{item.nombre}</Text>
+        <View style={styles.linea} />
+        <Text style={styles.info}>Edad: {item.edad} años</Text>
+      </View>
     </Pressable>
   );
 
   return (
-
     <SafeAreaView style={styles.container}>
-
-      <Text style={styles.titulo}>
-        Lista de Usuarios
-      </Text>
+      <Text style={styles.titulo}>Lista de Usuarios</Text>
 
       <FlatList
         data={usuarios}
-        keyExtractor={(item) => item.id}
+        keyExtractor={(item) => String(item.id)}
         renderItem={renderTarjeta}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingBottom: 20 }}
       />
-
     </SafeAreaView>
   );
-  
 }
 
 const styles = StyleSheet.create({

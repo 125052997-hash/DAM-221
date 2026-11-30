@@ -1,18 +1,39 @@
-import React, { useState } from 'react';
-import {View,SafeAreaView,Text,TextInput,Pressable,StyleSheet,} from 'react-native';
+import React, { useState } from "react";
+import {
+  View,
+  SafeAreaView,
+  Text,
+  TextInput,
+  Pressable,
+  StyleSheet,
+  Alert,
+} from "react-native";
+import { crearUsuarioService } from "../services/usuariosService";
 
-export default function App() {
-  const [nombre, setNombre] = useState('');
-  const [edad, setEdad] = useState('');
+export default function AltaUsuariosScreen() {
+  const [nombre, setNombre] = useState("");
+  const [edad, setEdad] = useState("");
+  const [guardando, setGuardando] = useState(false);
+
+  const agregarUsuario = async () => {
+    if (guardando) return;
+    try {
+      setGuardando(true);
+      await crearUsuarioService(nombre, edad);
+      setNombre("");
+      setEdad("");
+      Alert.alert("Éxito", "Usuario guardado en SQLite.");
+    } catch (error) {
+      Alert.alert("Validación", error.message);
+    } finally {
+      setGuardando(false);
+    }
+  };
 
   return (
     <SafeAreaView style={styles.container}>
-
       <View style={styles.card}>
-
-        <Text style={styles.titulo}>
-          Registro de Usuarios
-        </Text>
+        <Text style={styles.titulo}>Registro de Usuarios</Text>
 
         <TextInput
           style={styles.input}
@@ -29,14 +50,12 @@ export default function App() {
           onChangeText={setEdad}
         />
 
-        <Pressable style={styles.boton}>
+        <Pressable style={styles.boton} onPress={agregarUsuario} disabled={guardando}>
           <Text style={styles.textoBoton}>
-            Agregar Usuario
+            {guardando ? "Guardando..." : "Agregar Usuario"}
           </Text>
         </Pressable>
-
       </View>
-
     </SafeAreaView>
   );
 }

@@ -1,34 +1,43 @@
-import React, { useState } from 'react';
-import { SafeAreaView,View,Text, TextInput, Pressable, StyleSheet,} from 'react-native';
-import { useLocalSearchParams } from 'expo-router';
-
-
+import React, { useState } from "react";
+import {
+  SafeAreaView,
+  View,
+  Text,
+  TextInput,
+  Pressable,
+  StyleSheet,
+  Alert,
+} from "react-native";
+import { router, useLocalSearchParams } from "expo-router";
+import { editarUsuarioService } from "../services/usuariosService";
 
 export default function ActualizarUsuarioScreen() {
+  const params = useLocalSearchParams();
 
-  const params=useLocalSearchParams();
+  const [nombre, setNombre] = useState(params.nombre ? String(params.nombre) : "");
+  const [edad, setEdad] = useState(params.edad ? String(params.edad) : "");
+  const [guardando, setGuardando] = useState(false);
 
-  const [nombre,setNombre]=useState(params.nombre);
-  const [edad,setEdad]=useState(params.edad);
-
-  const actualizarUsuario=()=>{}
-
-
-
+  const actualizarUsuario = async () => {
+    if (guardando) return;
+    try {
+      setGuardando(true);
+      await editarUsuarioService(params.id, nombre, edad);
+      Alert.alert("Actualizado", "Los datos del usuario se guardaron.");
+      router.back();
+    } catch (error) {
+      Alert.alert("Validación", error.message);
+    } finally {
+      setGuardando(false);
+    }
+  };
 
   return (
     <SafeAreaView style={styles.container}>
-
-      <Text style={styles.titulo}>
-        Actualizar Usuario
-      </Text>
+      <Text style={styles.titulo}>Actualizar Usuario</Text>
 
       <View style={styles.card}>
-
-        <Text style={styles.label}>
-          Nombre
-        </Text>
-
+        <Text style={styles.label}>Nombre</Text>
         <TextInput
           style={styles.input}
           value={nombre}
@@ -36,10 +45,7 @@ export default function ActualizarUsuarioScreen() {
           placeholder="Nombre"
         />
 
-        <Text style={styles.label}>
-          Edad
-        </Text>
-
+        <Text style={styles.label}>Edad</Text>
         <TextInput
           style={styles.input}
           value={edad}
@@ -51,14 +57,13 @@ export default function ActualizarUsuarioScreen() {
         <Pressable
           style={styles.boton}
           onPress={actualizarUsuario}
+          disabled={guardando}
         >
           <Text style={styles.textoBoton}>
-            Guardar cambios
+            {guardando ? "Guardando..." : "Guardar cambios"}
           </Text>
         </Pressable>
-
       </View>
-
     </SafeAreaView>
   );
 }
