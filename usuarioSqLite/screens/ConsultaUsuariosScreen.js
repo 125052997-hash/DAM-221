@@ -1,12 +1,5 @@
 import React, { useState, useCallback } from "react";
-import {
-  SafeAreaView,
-  View,
-  Text,
-  FlatList,
-  StyleSheet,
-  Pressable,
-} from "react-native";
+import {SafeAreaView, View, Text, FlatList, StyleSheet, Pressable, } from "react-native";
 import { router, useFocusEffect } from "expo-router";
 import { listarUsuariosService } from "../services/usuariosService";
 

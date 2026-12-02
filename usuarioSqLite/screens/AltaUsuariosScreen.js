@@ -1,13 +1,5 @@
 import React, { useState } from "react";
-import {
-  View,
-  SafeAreaView,
-  Text,
-  TextInput,
-  Pressable,
-  StyleSheet,
-  Alert,
-} from "react-native";
+import { View, SafeAreaView, Text, TextInput, Pressable, StyleSheet, Alert, } from "react-native";
 import { crearUsuarioService } from "../services/usuariosService";
 
 export default function AltaUsuariosScreen() {

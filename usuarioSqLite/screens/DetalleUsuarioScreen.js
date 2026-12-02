@@ -1,18 +1,7 @@
 import React, { useState, useCallback } from "react";
-import {
-  SafeAreaView,
-  View,
-  Text,
-  Pressable,
-  Modal,
-  StyleSheet,
-  Alert,
-} from "react-native";
+import { SafeAreaView, View, Text, Pressable, Modal, StyleSheet, Alert, } from "react-native";
 import { router, useLocalSearchParams, useFocusEffect } from "expo-router";
-import {
-  obtenerUsuarioService,
-  borrarUsuarioService,
-} from "../services/usuariosService";
+import { obtenerUsuarioService, borrarUsuarioService, } from "../services/usuariosService";
 
 export default function DetalleUsuarioScreen() {
   const params = useLocalSearchParams();

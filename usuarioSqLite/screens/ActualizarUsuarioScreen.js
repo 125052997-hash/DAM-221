@@ -1,13 +1,5 @@
 import React, { useState } from "react";
-import {
-  SafeAreaView,
-  View,
-  Text,
-  TextInput,
-  Pressable,
-  StyleSheet,
-  Alert,
-} from "react-native";
+import {SafeAreaView, View, Text, TextInput, Pressable, StyleSheet, Alert, } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
 import { editarUsuarioService } from "../services/usuariosService";
 

@@ -1,10 +1,4 @@
-import {
-  obtenerUsuariosRepo,
-  obtenerUsuarioPorIdRepo,
-  insertarUsuarioRepo,
-  actualizarUsuarioRepo,
-  eliminarUsuarioRepo,
-} from "../repositories/usuariosRepository";
+import { obtenerUsuariosRepo, obtenerUsuarioPorIdRepo, insertarUsuarioRepo, actualizarUsuarioRepo, eliminarUsuarioRepo, } from "../repositories/usuariosRepository";
 
 function validarDatosUsuario(nombre, edad) {
   const nombreLimpio = typeof nombre === "string" ? nombre.trim() : "";
